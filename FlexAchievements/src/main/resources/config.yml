@@ -1,0 +1,308 @@
+# ================================================================
+# FlexAchievements - главный конфиг
+# Версия конфига: 1.1.17
+#
+# Что умеет плагин:
+# - Достижения с прогрессом 1/10, 7/100 и т.д.
+# - Секретные достижения: до выполнения игрок видит только ????
+# - Гибкие условия через YAML: предмет, моб, мир, биом, высота, время, команда и т.д.
+# - Категории и дополнительные меню
+# - Уровень игрока за достижения + награды за уровни
+# - Уведомление, звук и фейерверк при выполнении достижения
+# - NETHER_SHORTCUT: сокращение пути через Незер за один непрерывный заход
+# - События зелий: POTION_EFFECT_GAIN, POTION_GIVE_EFFECT, POTION_DAMAGE_DEALT и другие
+# - ZOMBIE_VILLAGER_CURE: лечение зомби-жителя
+# - Языки ru/en и API для смены языка игрока или сервера
+# ================================================================
+
+language:
+  # Язык по умолчанию. Файлы лежат в plugins/FlexAchievements/lang/
+  # Можно добавить любой новый язык: например ua.yml, de.yml, kz.yml.
+  # Если у игрока не выбран свой язык, будет использоваться этот.
+  default: ru
+  # Если установлен SopLocales, плагин может брать язык игрока оттуда.
+  # true  - использовать SopLocales как внешний источник языка
+  # false - использовать только собственное хранилище FlexAchievements
+  use-soplocales-if-available: true
+
+storage:
+  # Тип хранилища прогресса достижений, уровней и выбранного языка.
+  # file   - локальный data.properties в папке плагина
+  # sqlite - через SopLib DatabaseService
+  # mysql  - через SopLib DatabaseService
+  type: file
+  mysql:
+    # Настройки MySQL используются только если storage.type = mysql
+    host: localhost
+    port: 3306
+    database: minecraft
+    user: root
+    password: password
+    useSSL: false
+
+gui:
+  # Заголовок главного меню достижений.
+  main-title: "&8Достижения"
+  # Размер инвентаря GUI. Должен быть кратен 9.
+  main-size: 45
+
+  # Как выглядят обычные достижения:
+  # locked = пока НЕ выполнено, unlocked = после выполнения.
+  default-locked-icon: COAL
+  default-unlocked-icon: DIAMOND
+
+  # Секретные достижения до выполнения скрывают имя и описание.
+  secret-name: "&7????"
+  secret-lore:
+    - "&8Секретное достижение"
+    - "&7Описание откроется после выполнения"
+
+# Эффекты при выполнении достижения.
+effects:
+  unlock:
+    # Главный переключатель эффектов при выдаче достижения.
+    enabled: true
+    # Звук при получении достижения.
+    # Лучше указывать minecraft key, например:
+    # minecraft:entity.firework_rocket.blast
+    sound: minecraft:entity.firework_rocket.blast
+    # Включить или отключить звук.
+    sound-enabled: true
+    # Спавнить ли небольшой фейерверк над игроком.
+    spawn-firework: true
+    # Текст title/subtitle при получении достижения.
+    # %achievement% подставляет название достижения.
+    title: "&aДостижение получено!"
+    subtitle: "&e%achievement%"
+
+leveling:
+  # Предмет уровня в главном меню.
+  icon: EXPERIENCE_BOTTLE
+  # Слот предмета уровня в главном меню достижений.
+  main-slot: 40
+
+  # Линия прогресса уровня. Пример: ||||||||||||||||||||
+  progress-bars: 20
+  progress-filled: "&a|"
+  progress-empty: "&7|"
+
+  # Формула пока встроенная в код: 100 + level * 50.
+  # Здесь оставлено описание, чтобы было понятно админам.
+  formula-note: "need_xp = 100 + current_level * 50"
+  # Заголовок меню наград уровней.
+  menu-title: "&8Награды уровней"
+
+  # Награды уровней. Игрок нажимает на предмет в меню уровней и получает команды.
+  # %player% заменяется на ник.
+  # slot     - позиция предмета в меню наград
+  # item     - material предмета
+  # name     - имя предмета
+  # lore     - описание предмета
+  # commands - список команд, которые выполняются от имени сервера
+  rewards:
+    1:
+      slot: 10
+      item: CHEST
+      name: "&aУровень 1"
+      lore:
+        - "&7Стартовая награда за первые достижения."
+      commands:
+        - "give %player% bread 16"
+    2:
+      slot: 11
+      item: IRON_INGOT
+      name: "&fУровень 2"
+      lore: ["&7Немного ресурсов для развития."]
+      commands: ["give %player% iron_ingot 8"]
+    3:
+      slot: 12
+      item: GOLD_INGOT
+      name: "&6Уровень 3"
+      lore: ["&7Золотая награда."]
+      commands: ["give %player% gold_ingot 6"]
+    5:
+      slot: 14
+      item: DIAMOND
+      name: "&bУровень 5"
+      lore: ["&7Первый серьёзный рубеж."]
+      commands: ["give %player% diamond 3", "xp add %player% 100 points"]
+    7:
+      slot: 15
+      item: EMERALD
+      name: "&aУровень 7"
+      lore: ["&7Награда торговца."]
+      commands: ["give %player% emerald 8"]
+    10:
+      slot: 16
+      item: NETHER_STAR
+      name: "&dУровень 10"
+      lore: ["&7Редкая награда за активность."]
+      commands: ["give %player% nether_star 1"]
+    15:
+      slot: 22
+      item: ELYTRA
+      name: "&dУровень 15"
+      lore: ["&7Легендарная награда."]
+      commands: ["give %player% elytra 1"]
+
+# Дополнительные меню в главном меню.
+# По умолчанию меню выключены, чтобы игроки видели только категории и уровень.
+# Чтобы добавить своё меню, раскомментируй пример и измени id/слоты/предметы.
+#
+# menus:
+#   shop_info:
+#     slot: 36
+#     icon: CHEST
+#     name: "&eНаграды"
+#     title: "&8Награды"
+#     size: 27
+#     items:
+#       example:
+#         slot: 13
+#         item: PAPER
+#         name: "&aПример"
+#         lore:
+#           - "&7Любой текст для игроков."
+menus: {}
+
+movement:
+  # Минимальная дистанция одного движения, чтобы не считать дрожание камеры/микродвижения.
+  min-distance: 0.05
+
+
+# ============================================================
+# Vanilla Minecraft Advancements
+# ============================================================
+# enabled: включает генерацию ванильных вкладок достижений.
+# Плагин создаёт datapack в world/datapacks/<namespace>_generated.
+# После первой генерации нужен restart сервера или /minecraft:reload,
+# если run-reload-command отключён.
+# Все достижения имеют impossible criteria и выдаются вручную, когда
+# выполняется кастомное достижение FlexAchievements.
+vanilla-advancements:
+  # Полностью включает/отключает генерацию datapack для ванильного меню достижений.
+  enabled: true
+  # Namespace datapack и advancement id.
+  # Меняй только если понимаешь, что делаешь, иначе старые пути достижений изменятся.
+  namespace: flexachievements
+  # Папка мира сервера, куда будет положен datapack.
+  world-folder: world
+  # Генерировать ли datapack вообще.
+  generate-datapack: true
+  # Перегенерировать datapack при /fa reload и auto-reload.
+  regenerate-on-plugin-reload: true
+  # Выполнять ли /minecraft:reload после генерации datapack автоматически.
+  run-reload-command: true
+  # Выдавать ли root-вкладки категорий игроку при синхронизации.
+  grant-root-on-join: true
+  # Синхронизировать ли vanilla-достижения игрока при входе.
+  sync-unlocked-on-join: true
+  # Повторно синхронизировать ли онлайн-игроков после reload datapack.
+  sync-online-after-reload: true
+  # Если достижение в storage не открыто, отзывать ли его в vanilla-меню.
+  # true  - vanilla строго повторяет storage плагина
+  # false - плагин только выдает отсутствующие достижения, но не отзывает лишние
+  mirror-storage-on-sync: true
+
+  # Базовые настройки generated vanilla advancements.
+  # Эти значения работают как defaults, если для категории/достижения
+  # не указаны собственные параметры в categories.yml / achievements.yml.
+  #
+  # categories.yml:
+  # vanilla.background / vanilla.frame / vanilla.x / vanilla.y
+  # vanilla.show-toast / vanilla.announce-chat / vanilla.hidden
+  #
+  # achievements.yml:
+  # vanilla-icon / vanilla-frame / vanilla-x / vanilla-y
+  # vanilla-show-toast / vanilla-announce-chat / vanilla-hidden
+  #
+  # pack-format зависит от версии сервера.
+  # Для 1.16.5 нормальный базовый вариант: 6
+  pack-format: 6
+  # Фон vanilla-вкладки по умолчанию.
+  default-background: "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  # Показывать ли стандартный toast Minecraft при выдаче достижения.
+  show-toast: true
+  # Писать ли в чат стандартное minecraft-объявление о достижении.
+  # Если нужен чистый чат, оставляй false.
+  announce-chat: false
+
+  # Если vanilla-x / vanilla-y не заданы, плагин сам раскладывает достижения по сетке.
+
+  # Дополнительные звуки при выдаче vanilla-достижения.
+  # Это отдельный блок от effects.unlock.
+  unlock-sounds:
+    # Главный переключатель звуков vanilla-синхронизации.
+    enabled: true
+    # Громкость звука.
+    volume: 1.0
+    # Тональность звука.
+    pitch: 1.0
+    # Список звуков в формате minecraft:key.
+    sounds:
+      - minecraft:ui.toast.challenge_complete
+      - minecraft:entity.firework_rocket.launch
+      - minecraft:entity.firework_rocket.blast
+      - minecraft:entity.firework_rocket.twinkle
+
+commands:
+  open-menu:
+    # Разрешает команду /ach и её алиасы.
+    enabled: true
+    # Сообщение игроку, если команда открытия меню отключена.
+    disabled-message: "&cМеню достижений отключено."
+  # Разрешает /fa reload
+  reload-enabled: true
+  # Разрешает /fa reload datapack, /fa reloadall и /fa vanilla
+  reload-all-enabled: true
+
+# Автоматическая перезагрузка при изменении config.yml, achievements.yml или categories.yml
+auto-reload:
+  # Полностью включает/отключает слежение за файлами.
+  enabled: true
+  # Задержка перед reload после изменения файлов, чтобы не дергать reload много раз подряд.
+  debounce-ms: 1200
+  # Перегенерировать ли vanilla datapack при auto-reload.
+  regenerate-datapack: true
+
+
+# ============================================================
+# Режимы отображения достижений
+# По умолчанию включены оба варианта: кастомное GUI и ванильное меню Minecraft.
+# Команда /ach без аргументов использует default: both.
+# Игрок может выбрать вручную: /ach gui, /ach vanilla, /ach both.
+# Важно: сервер не может принудительно открыть vanilla achievements screen,
+# поэтому /ach vanilla синхронизирует достижения и пишет игроку открыть меню клавишей L.
+# ============================================================
+display-modes:
+  gui:
+    # Разрешает кастомное GUI меню достижений.
+    enabled: true
+    disabled-message: "&cКастомное GUI достижений отключено."
+  vanilla:
+    # Разрешает использовать vanilla-меню достижений Minecraft.
+    enabled: true
+    disabled-message: "&cВанильное меню достижений отключено."
+    # Подсказка игроку, что открыть vanilla-достижения можно клавишей L.
+    open-message: "&eВанильные достижения доступны в меню достижений Minecraft &7(обычно клавиша L)&e."
+  open-command:
+    # Что открывает /ach без аргументов:
+    # gui / vanilla / both
+    default: both
+    # Разрешить ли игроку выбирать /ach gui, /ach vanilla, /ach both вручную.
+    allow-player-choice: true
+
+messages:
+  chat:
+    # Сообщение игроку от самого FlexAchievements при выдаче достижения.
+    achievement-unlocked: false
+    # Сообщение о повышении achievement-level.
+    level-up: false
+    # Подсказка открыть vanilla achievements screen.
+    vanilla-open-hint: false
+    # Сообщения, если какой-то display-mode отключен.
+    display-mode-feedback: false
+    # Сообщения при получении наград за уровни.
+    level-reward-feedback: false
+    # Сообщение после смены языка игрока.
+    language-changed: false

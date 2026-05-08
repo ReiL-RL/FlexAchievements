@@ -1,0 +1,45 @@
+prefix: "&6&lAchievements &8» &f"
+achievement:
+  unlocked: "%prefix%&aAchievement received: &e%achievement% &7(+%points% level XP)"
+level:
+  up: "%prefix%&aNew achievement level: &e%level%&a!"
+  reward-claimed: "%prefix%&aReward claimed."
+  reward-locked: "%prefix%&cThis level is not unlocked yet."
+  reward-already: "%prefix%&cReward already claimed."
+  reward-error: "%prefix%&cFailed to claim level reward."
+language:
+  changed: "%prefix%&aLanguage changed to &e%language%&a."
+command:
+  no-permission: "%prefix%&cNo permission."
+  player-only: "%prefix%&cThis command can only be used by a player."
+  reload-disabled: "%prefix%&cThe reload command is disabled in config.yml."
+  reload-datapack-disabled: "%prefix%&cDatapack regeneration is disabled in config.yml."
+  reload-success: "%prefix%&aConfig reloaded."
+  reload-datapack-success: "%prefix%&aConfig reloaded and datapack regenerated."
+  help-header: "&6FlexAchievements"
+  help-reload: "&e/fa reload &7- reload config"
+  help-reload-datapack: "&e/fa reload datapack &7- rebuild datapack"
+display:
+  both-disabled: "%prefix%&cBoth achievement menu modes are disabled in config.yml."
+  gui-disabled: "&cCustom achievement GUI is disabled."
+  vanilla-disabled: "&cVanilla achievements screen is disabled."
+  vanilla-open-hint: "&eVanilla achievements are available in the Minecraft advancements screen."
+vanilla:
+  pack-description: "Generated FlexAchievements advancements"
+  default-category-description: "Achievement category"
+  default-achievement-description: "Achievement"
+gui:
+  click-open: "&7Click to open"
+  secret-name: "&7????"
+  level-current: "&7Level: &f%level%"
+  level-progress: "&7Progress: %progress%"
+  level-open-rewards: "&eClick to open level rewards."
+  level-menu-name: "&dLevel"
+  achievement-progress: "&7Progress: &f%current%&7/&f%target%"
+  achievement-completed: "&aCompleted"
+  achievement-incomplete: "&cNot completed"
+  back-name: "&cBack"
+  back-lore:
+    - "&7Return to the main menu."
+  claim-reward: "&eClick to claim."
+  reward-claimed: "&aClaimed"
