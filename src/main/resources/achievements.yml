@@ -1,0 +1,893 @@
+achievements:
+  # achievements.<id> - отдельное достижение.
+  #
+  # Основные поля:
+  # name        - имя достижения
+  # category    - id категории из categories.yml
+  # event       - событие, которое отслеживает плагин
+  # target      - сколько раз нужно выполнить условие
+  # secret      - скрытое ли достижение
+  # description - описание в GUI
+  #
+  # conditions:
+  # Набор условий для события. Примеры:
+  # block.type, victim.type, item.type, player.world, time.hhmm, chat.message
+  #
+  # rewards:
+  # level_xp    - сколько XP уровня достижений получает игрок
+  # commands    - команды, выполняемые от имени сервера
+  # %player%    - заменяется на ник игрока
+  #
+  # Важно:
+  # Если команда награды что-то выдает игроку, сам предмет/опыт он получит,
+  # но чат должен оставаться чистым — плагин старается выполнять такие команды тихо.
+  #
+  # ============================================================
+  # Справка по событиям (event) и частым conditions
+  # ============================================================
+  #
+  # JOIN
+  #   Срабатывает при входе игрока на сервер.
+  #   Полезные conditions:
+  #   - time.hhmm: between:08:00-10:00
+  #   - player.world: world
+  #
+  # CHAT
+  #   Срабатывает при сообщении игрока в чат.
+  #   Полезные conditions:
+  #   - chat.message: contains:привет
+  #   - chat.length: '>=50'
+  #
+  # COMMAND
+  #   Срабатывает, когда игрок использует команду.
+  #   Полезные conditions:
+  #   - command: contains:/ach
+  #
+  # BLOCK_BREAK
+  #   Срабатывает при ломании блока.
+  #   Полезные conditions:
+  #   - block.type: STONE
+  #   - player.world: world
+  #   - block.biome: PLAINS
+  #
+  # BLOCK_PLACE
+  #   Срабатывает при установке блока.
+  #   Полезные conditions:
+  #   - block.type: TORCH
+  #
+  # ITEM_CRAFT
+  #   Срабатывает при крафте предмета.
+  #   Полезные conditions:
+  #   - item.type: CRAFTING_TABLE
+  #
+  # EAT
+  #   Срабатывает, когда игрок съедает еду.
+  #   Полезные conditions:
+  #   - item.type: APPLE
+  #
+  # ENCHANT
+  #   Срабатывает при зачаровании предмета.
+  #   Обычно можно оставлять без conditions.
+  #
+  # ENTITY_KILL
+  #   Срабатывает при убийстве сущности игроком.
+  #   Полезные conditions:
+  #   - victim.type: ZOMBIE
+  #   - weapon.type: DIAMOND_SWORD
+  #   - weapon.enchantments.SHARPNESS: '>=1'
+  #
+  # DAMAGE
+  #   Срабатывает при получении урона игроком.
+  #   Полезные conditions:
+  #   - damage.cause: FALL
+  #   - damage.amount: '>=10'
+  #
+  # PLAYER_DEATH
+  #   Срабатывает при смерти игрока.
+  #   Полезные conditions:
+  #   - death.cause: DROWNING
+  #   - player.world: lobby
+  #
+  # FISH
+  #   Срабатывает при рыбалке.
+  #   Полезные conditions:
+  #   - fish.state: CAUGHT_FISH
+  #
+  # MOVE
+  #   Срабатывает при движении игрока.
+  #   Полезные conditions:
+  #   - movement.to_y: '>=250'
+  #   - player.world: world
+  #
+  # MOVE_DISTANCE
+  # MOVE_DISTANCE_WALK
+  # MOVE_DISTANCE_SPRINT
+  # MOVE_DISTANCE_SWIM
+  # MOVE_DISTANCE_ELYTRA
+  # MOVE_DISTANCE_HORSE
+  #   События на пройденную дистанцию.
+  #   target = нужное расстояние.
+  #   Полезные conditions:
+  #   - player.world: world_nether
+  #
+  # NETHER_SHORTCUT
+  #   Специальное событие плагина:
+  #   игрок вошел в Незер и вышел обратно далеко от стартовой точки.
+  #   Полезные conditions:
+  #   - shortcut.from_world: world
+  #   - shortcut.via_world: world_nether
+  #   - shortcut.to_world: world
+  #   - shortcut.overworld_distance: '>=500'
+  #   - shortcut.saved_distance: '>=1000'
+  #
+  # POTION_EFFECT_GAIN
+  #   Получение эффекта зелья.
+  #   Полезные conditions:
+  #   - effect.type: SPEED
+  #
+  # POTION_GIVE_EFFECT
+  #   Игрок дал эффект кому-то зельем/эффектом.
+  #
+  # POTION_DAMAGE_DEALT
+  #   Игрок нанес урон зельем.
+  #
+  # POTION_DAMAGE_RECEIVED
+  #   Игрок получил урон от зелья.
+  #
+  # ZOMBIE_VILLAGER_CURE
+  #   Игрок вылечил зомби-жителя.
+  #
+  # EXPLOSION_DAMAGE_DEALT
+  # TNT_DAMAGE_DEALT
+  # FIREBALL_DAMAGE_DEALT
+  # EXPLOSION_KILL
+  #   События, связанные со взрывами.
+  #   Полезные conditions:
+  #   - explosion.type: TNT
+  #   - explosion.type: FIREBALL
+  #   - victim.type: PLAYER
+  #   - damage.amount: '>=8'
+  #
+  # Логические группы условий:
+  #   and.<group>.<condition> - все условия группы должны совпасть
+  #   or.<group>.<condition>  - достаточно одной совпавшей группы
+  #
+  # Примеры:
+  #   damage.amount: '>=8'
+  #   time.hhmm: between:08:00-10:00
+  #   chat.message: contains:hello
+  #   victim.type: ZOMBIE
+  #   player.world: world
+  #
+  # Example vanilla display options per achievement:
+  # vanilla-icon: DIAMOND_SWORD
+  # vanilla-frame: task
+  # vanilla-x: 2
+  # vanilla-y: 0
+  # vanilla-show-toast: true
+  # vanilla-announce-chat: false
+  # vanilla-hidden: false
+  first_join:
+    # JOIN - срабатывает при входе игрока на сервер.
+    name: '&aПервый шаг'
+    category: survival
+    event: JOIN
+    target: 1
+    description:
+    - '&7Зайди на сервер первый раз.'
+    rewards:
+      level_xp: 10
+      commands:
+      - give %player% bread 8
+    vanilla-icon: OAK_DOOR
+  morning_player:
+    # between:08:00-10:00 - условие по времени сервера.
+    name: '&6Ранний гость'
+    category: time
+    event: JOIN
+    target: 1
+    description:
+    - '&7Зайди на сервер утром с 08:00 до 10:00.'
+    conditions:
+      time.hhmm: between:08:00-10:00
+    rewards:
+      level_xp: 25
+      commands:
+      - give %player% cookie 16
+    vanilla-icon: CLOCK
+  midnight_player:
+    name: '&9Ночной игрок'
+    category: time
+    event: JOIN
+    target: 1
+    description:
+    - '&7Зайди на сервер ночью с 00:00 до 03:00.'
+    conditions:
+      time.hhmm: between:00:00-03:00
+    rewards:
+      level_xp: 35
+      commands:
+      - give %player% phantom_membrane 1
+    vanilla-icon: PHANTOM_MEMBRANE
+  break_logs_10:
+    # BLOCK_BREAK + block.type - пример достижения на ломание блока.
+    name: '&aЛесоруб I'
+    category: survival
+    event: BLOCK_BREAK
+    target: 10
+    description:
+    - '&7Сломай 10 дубовых брёвен.'
+    conditions:
+      block.type: OAK_LOG
+    rewards:
+      level_xp: 20
+      commands:
+      - give %player% oak_sapling 4
+    vanilla-icon: OAK_LOG
+  stone_miner_64:
+    name: '&7Каменный старт'
+    category: mining
+    event: BLOCK_BREAK
+    target: 64
+    description:
+    - '&7Сломай 64 камня.'
+    conditions:
+      block.type: STONE
+    rewards:
+      level_xp: 30
+      commands:
+      - give %player% torch 16
+    vanilla-icon: STONE
+  diamond_ore_1:
+    name: '&bПервый алмаз'
+    category: mining
+    event: BLOCK_BREAK
+    target: 1
+    description:
+    - '&7Добудь алмазную руду.'
+    conditions:
+      block.type: DIAMOND_ORE
+    rewards:
+      level_xp: 50
+      commands:
+      - give %player% diamond 1
+    vanilla-icon: DIAMOND
+  deepslate_diamond_3:
+    name: '&bГлубинный алмазник'
+    category: mining
+    event: BLOCK_BREAK
+    target: 3
+    description:
+    - '&7Добудь 3 глубинные алмазные руды.'
+    conditions:
+      block.type: DIAMOND_ORE
+    rewards:
+      level_xp: 70
+      commands:
+      - give %player% diamond 2
+    vanilla-icon: DIAMOND_ORE
+  zombie_hunter:
+    # Можно комбинировать несколько условий сразу:
+    # тип моба, предмет в руке и уровень чар.
+    name: '&cОхотник на мертвецов'
+    category: combat
+    event: ENTITY_KILL
+    target: 3
+    description:
+    - '&7Убей 3 зомби алмазным мечом'
+    - '&7с зачарованием Острота I или выше.'
+    conditions:
+      victim.type: ZOMBIE
+      weapon.type: DIAMOND_SWORD
+      weapon.enchantments.SHARPNESS: '>=1'
+    rewards:
+      level_xp: 45
+      commands:
+      - give %player% rotten_flesh 5
+    vanilla-icon: ROTTEN_FLESH
+  skeleton_archer:
+    name: '&fКостяной враг'
+    category: combat
+    event: ENTITY_KILL
+    target: 10
+    description:
+    - '&7Убей 10 скелетов.'
+    conditions:
+      victim.type: SKELETON
+    rewards:
+      level_xp: 40
+      commands:
+      - give %player% arrow 16
+    vanilla-icon: BONE
+  creeper_safe:
+    name: '&aБез взрыва'
+    category: combat
+    event: ENTITY_KILL
+    target: 5
+    description:
+    - '&7Убей 5 криперов.'
+    conditions:
+      victim.type: CREEPER
+    rewards:
+      level_xp: 50
+      commands:
+      - give %player% gunpowder 8
+    vanilla-icon: GUNPOWDER
+  eat_apple:
+    name: '&cПерекус'
+    category: survival
+    event: EAT
+    target: 1
+    description:
+    - '&7Съешь яблоко.'
+    conditions:
+      item.type: APPLE
+    rewards:
+      level_xp: 10
+      commands: []
+    vanilla-icon: APPLE
+  craft_table:
+    name: '&6Руки мастера'
+    category: survival
+    event: ITEM_CRAFT
+    target: 1
+    description:
+    - '&7Скрафти верстак.'
+    conditions:
+      item.type: CRAFTING_TABLE
+    rewards:
+      level_xp: 15
+      commands: []
+    vanilla-icon: CRAFTING_TABLE
+  enchant_item:
+    name: '&dПервое зачарование'
+    category: survival
+    event: ENCHANT
+    target: 1
+    description:
+    - '&7Зачаруй любой предмет.'
+    rewards:
+      level_xp: 35
+      commands:
+      - xp add %player% 20 points
+    vanilla-icon: ENCHANTED_BOOK
+  high_flyer:
+    name: '&fВыше облаков'
+    category: movement
+    event: MOVE
+    target: 1
+    description:
+    - '&7Поднимись выше Y=250.'
+    conditions:
+      movement.to_y: '>=250'
+    rewards:
+      level_xp: 60
+      commands:
+      - give %player% feather 8
+    vanilla-icon: FEATHER
+  sky_limit_secret:
+    name: '&bДо небес'
+    category: secret
+    event: MOVE
+    target: 1
+    secret: true
+    description:
+    - '&7Доберись до высоты Y=500.'
+    conditions:
+      movement.to_y: '>=500'
+    rewards:
+      level_xp: 120
+      commands:
+      - give %player% firework_rocket 16
+    vanilla-icon: ELYTRA
+  drowned_lobby_secret:
+    name: '&9Не умею плавать'
+    category: secret
+    event: PLAYER_DEATH
+    target: 1
+    secret: true
+    description:
+    - '&7Утони в мире lobby.'
+    conditions:
+      death.cause: DROWNING
+      player.world: lobby
+    rewards:
+      level_xp: 80
+      commands:
+      - give %player% prismarine_shard 4
+    vanilla-icon: WATER_BUCKET
+  fall_damage:
+    name: '&7Больно приземлился'
+    category: death
+    event: DAMAGE
+    target: 1
+    description:
+    - '&7Получи 10+ урона от падения.'
+    conditions:
+      damage.cause: FALL
+      damage.amount: '>=10'
+    rewards:
+      level_xp: 30
+      commands: []
+    vanilla-icon: LEATHER_BOOTS
+  fish_first:
+    name: '&bРыбак'
+    category: survival
+    event: FISH
+    target: 1
+    description:
+    - '&7Поймай что-нибудь удочкой.'
+    conditions:
+      fish.state: CAUGHT_FISH
+    rewards:
+      level_xp: 25
+      commands:
+      - give %player% cod 3
+    vanilla-icon: FISHING_ROD
+  place_torch_32:
+    name: '&eДа будет свет'
+    category: survival
+    event: BLOCK_PLACE
+    target: 32
+    description:
+    - '&7Поставь 32 факела.'
+    conditions:
+      block.type: TORCH
+    rewards:
+      level_xp: 30
+      commands:
+      - give %player% coal 4
+    vanilla-icon: TORCH
+  command_ach:
+    name: '&eЛюбопытный'
+    category: survival
+    event: COMMAND
+    target: 1
+    description:
+    - '&7Открой меню достижений командой /ach.'
+    conditions:
+      command: contains:/ach
+    rewards:
+      level_xp: 10
+      commands: []
+    vanilla-icon: COMMAND_BLOCK
+  first_chat_message:
+    name: '&bПервое сообщение'
+    category: social
+    event: CHAT
+    target: 1
+    description:
+    - '&7Напиши любое сообщение в чат.'
+    rewards:
+      level_xp: 10
+      commands: []
+    vanilla-icon: WRITABLE_BOOK
+  hello_chat:
+    name: '&aПоздоровался'
+    category: social
+    event: CHAT
+    target: 1
+    description:
+    - '&7Напиши в чат слово ''привет''.'
+    conditions:
+      chat.message: contains:привет
+    rewards:
+      level_xp: 15
+      commands:
+      - give %player% cookie 3
+    vanilla-icon: WRITABLE_BOOK
+  long_message:
+    name: '&dРазговорчивый'
+    category: social
+    event: CHAT
+    target: 1
+    description:
+    - '&7Напиши сообщение длиной 50+ символов.'
+    conditions:
+      chat.length: '>=50'
+    rewards:
+      level_xp: 25
+      commands: []
+    vanilla-icon: WRITABLE_BOOK
+  nether_distance_5000:
+    name: '&cАдский марафонец'
+    category: movement
+    event: MOVE_DISTANCE
+    target: 5000
+    description:
+    - '&7Пройди &c5000 блоков &7в аду.'
+    - '&8Считается расстояние по X/Z.'
+    conditions:
+      player.world: world_nether
+    rewards:
+      level_xp: 500
+      commands:
+      - give %player% netherite_scrap 2
+    vanilla-icon: NETHERRACK
+  walk_1000:
+    name: '&aПеший турист'
+    category: movement
+    event: MOVE_DISTANCE_WALK
+    target: 1000
+    description:
+    - '&7Пройди пешком 1000 блоков.'
+    rewards:
+      level_xp: 120
+      commands:
+      - give %player% leather_boots 1
+    vanilla-icon: LEATHER_BOOTS
+  sprint_1500:
+    name: '&eСпринтер'
+    category: movement
+    event: MOVE_DISTANCE_SPRINT
+    target: 1500
+    description:
+    - '&7Пробеги спринтом 1500 блоков.'
+    rewards:
+      level_xp: 160
+      commands:
+      - give %player% sugar 16
+    vanilla-icon: SUGAR
+  swim_500:
+    name: '&bПловец'
+    category: movement
+    event: MOVE_DISTANCE_SWIM
+    target: 500
+    description:
+    - '&7Проплыви 500 блоков.'
+    rewards:
+      level_xp: 140
+      commands:
+      - give %player% kelp 16
+    vanilla-icon: KELP
+  elytra_3000:
+    name: '&dПокоритель неба'
+    category: movement
+    event: MOVE_DISTANCE_ELYTRA
+    target: 3000
+    description:
+    - '&7Пролети 3000 блоков на элитрах.'
+    rewards:
+      level_xp: 350
+      commands:
+      - give %player% firework_rocket 32
+    vanilla-icon: ELYTRA
+  horse_2000:
+    name: '&6Всадник'
+    category: movement
+    event: MOVE_DISTANCE_HORSE
+    target: 2000
+    description:
+    - '&7Проедь 2000 блоков верхом.'
+    rewards:
+      level_xp: 220
+      commands:
+      - give %player% golden_carrot 8
+    vanilla-icon: SADDLE
+  nether_shortcut_500:
+    name: '&5Срезал через Незер'
+    category: nether
+    event: NETHER_SHORTCUT
+    target: 1
+    description:
+    - '&7Зайди в Незер из обычного мира'
+    - '&7и выйди обратно минимум на &a500 блоков &7дальше.'
+    - '&8Важно: считается только один непрерывный заход.'
+    conditions:
+      shortcut.from_world: world
+      shortcut.via_world: world_nether
+      shortcut.to_world: world
+      shortcut.overworld_distance: '>=500'
+    rewards:
+      level_xp: 250
+      commands:
+      - give %player% obsidian 8
+    vanilla-icon: OBSIDIAN
+  nether_shortcut_5000_secret:
+    name: '&dАдский тоннель'
+    category: secret
+    event: NETHER_SHORTCUT
+    target: 1
+    secret: true
+    description:
+    - '&7За один проход через Незер выйди'
+    - '&7минимум на &d5000 блоков &7дальше в обычном мире.'
+    conditions:
+      shortcut.overworld_distance: '>=5000'
+      shortcut.saved_distance: '>=1000'
+    rewards:
+      level_xp: 900
+      commands:
+      - give %player% ender_pearl 16
+      - give %player% netherite_scrap 1
+    vanilla-icon: OBSIDIAN
+  potion_first_effect:
+    name: '&dПод эффектом'
+    category: potions
+    event: POTION_EFFECT_GAIN
+    target: 1
+    description:
+    - '&7Получи любой эффект зелья.'
+    rewards:
+      level_xp: 30
+      commands:
+      - give %player% glass_bottle 3
+    vanilla-icon: POTION
+  potion_speed_runner:
+    name: '&bСкоростной режим'
+    category: potions
+    event: POTION_EFFECT_GAIN
+    target: 1
+    description:
+    - '&7Получи эффект скорости.'
+    conditions:
+      effect.type: SPEED
+    rewards:
+      level_xp: 50
+      commands:
+      - give %player% sugar 8
+    vanilla-icon: POTION
+  potion_support_5:
+    name: '&aПоддержка команды'
+    category: potions
+    event: POTION_GIVE_EFFECT
+    target: 5
+    description:
+    - '&7Дай эффект зельем 5 существам или игрокам.'
+    - '&8Работает со взрывными зельями.'
+    rewards:
+      level_xp: 120
+      commands:
+      - give %player% glistering_melon_slice 3
+    vanilla-icon: GOLDEN_APPLE
+  potion_damage_dealer:
+    name: '&5Алхимик атаки'
+    category: potions
+    event: POTION_DAMAGE_DEALT
+    target: 1
+    description:
+    - '&7Нанеси кому-то урон зельем.'
+    rewards:
+      level_xp: 80
+      commands:
+      - give %player% spider_eye 4
+    vanilla-icon: FERMENTED_SPIDER_EYE
+  potion_damage_receiver:
+    name: '&8Горький опыт'
+    category: potions
+    event: POTION_DAMAGE_RECEIVED
+    target: 1
+    description:
+    - '&7Получи урон от чужого зелья.'
+    rewards:
+      level_xp: 40
+      commands: []
+    vanilla-icon: POISONOUS_POTATO
+  zombie_villager_cure:
+    name: '&aСельский доктор'
+    category: potions
+    event: ZOMBIE_VILLAGER_CURE
+    target: 1
+    description:
+    - '&7Вылечи зомби-жителя.'
+    - '&8Плагин запоминает игрока, который дал золотое яблоко.'
+    rewards:
+      level_xp: 300
+      commands:
+      - give %player% emerald 12
+      - give %player% golden_apple 1
+    vanilla-icon: GOLDEN_APPLE
+  explosion_first_damage:
+    name: '&6Бум!'
+    category: explosions
+    event: EXPLOSION_DAMAGE_DEALT
+    target: 1
+    description:
+    - '&7Нанеси кому-нибудь урон взрывом.'
+    conditions:
+      damage.amount: '>=1'
+    rewards:
+      level_xp: 80
+      commands:
+      - give %player% gunpowder 8
+    vanilla-icon: TNT
+  tnt_hunter:
+    name: '&cПодрывник'
+    category: explosions
+    event: TNT_DAMAGE_DEALT
+    target: 3
+    description:
+    - '&7Нанеси урон 3 раза с помощью &cTNT&7.'
+    conditions:
+      explosion.type: TNT
+    rewards:
+      level_xp: 160
+      commands:
+      - give %player% tnt 2
+    vanilla-icon: TNT
+  fireball_hit:
+    name: '&6Огненный привет'
+    category: explosions
+    event: FIREBALL_DAMAGE_DEALT
+    target: 1
+    description:
+    - '&7Нанеси урон фаерболом.'
+    conditions:
+      explosion.type: FIREBALL
+    rewards:
+      level_xp: 140
+      commands:
+      - give %player% fire_charge 4
+    vanilla-icon: FIRE_CHARGE
+  explosion_killer:
+    name: '&4Взрывная победа'
+    category: explosions
+    event: EXPLOSION_KILL
+    target: 1
+    description:
+    - '&7Убей сущность взрывом.'
+    rewards:
+      level_xp: 250
+      commands:
+      - give %player% diamond 1
+    vanilla-icon: TNT
+  tnt_or_fireball_player_damage:
+    name: '&eЛюбой способ хорош'
+    category: explosions
+    event: EXPLOSION_DAMAGE_DEALT
+    target: 1
+    description:
+    - '&7Нанеси урон игроку TNT или фаерболом.'
+    - '&8Пример сложного условия AND/OR.'
+    conditions:
+      victim.type: PLAYER
+      or:
+        tnt:
+          explosion.type: TNT
+        fireball:
+          explosion.type: FIREBALL
+    rewards:
+      level_xp: 220
+      commands:
+      - give %player% emerald 2
+    vanilla-icon: TNT
+  hard_explosion_hit:
+    name: '&cТочный подрыв'
+    category: explosions
+    event: EXPLOSION_DAMAGE_DEALT
+    target: 1
+    description:
+    - '&7Нанеси взрывом минимум 8 урона'
+    - '&7в survival, используя TNT или фаербол.'
+    conditions:
+      and:
+        base:
+          player.gamemode: SURVIVAL
+          damage.amount: '>=8'
+      or:
+        tnt:
+          explosion.type: TNT
+        fireball:
+          explosion.type: FIREBALL
+    rewards:
+      level_xp: 300
+      commands:
+      - give %player% blast_furnace 1
+    vanilla-icon: TNT
+
+  # ============================================================
+  # VoidRift — достижения событий
+  # ============================================================
+  # Используют event types: VOIDRIFT_EVENT_JOIN, VOIDRIFT_EVENT_COMPLETE,
+  # VOIDRIFT_BOSS_KILL, VOIDRIFT_WAVE_CLEAR, CUSTOM
+  # Conditions: event_id, boss_file, wave
+
+  first_event:
+    name: '&d✦ Первое событие'
+    category: events
+    event: VOIDRIFT_EVENT_JOIN
+    target: 1
+    description:
+    - '&7Войди в событие впервые.'
+    rewards:
+      level_xp: 20
+      commands:
+      - give %player% ender_pearl 3
+    vanilla-icon: ENDER_PEARL
+
+  event_veteran:
+    name: '&d✦ Ветеран событий'
+    category: events
+    event: VOIDRIFT_EVENT_COMPLETE
+    target: 10
+    requires: first_event
+    description:
+    - '&7Заверши 10 событий.'
+    rewards:
+      level_xp: 100
+      commands:
+      - give %player% diamond 5
+    vanilla-icon: DIAMOND
+
+  event_master:
+    name: '&5✦ Мастер событий'
+    category: events
+    event: VOIDRIFT_EVENT_COMPLETE
+    target: 50
+    requires: event_veteran
+    description:
+    - '&7Заверши 50 событий.'
+    rewards:
+      level_xp: 500
+      commands:
+      - give %player% netherite_ingot 1
+    vanilla-icon: NETHERITE_INGOT
+    secret: true
+
+  first_boss_kill:
+    name: '&c✦ Убийца боссов'
+    category: events
+    event: VOIDRIFT_BOSS_KILL
+    target: 1
+    description:
+    - '&7Убей босса в событии впервые.'
+    rewards:
+      level_xp: 50
+      commands:
+      - give %player% golden_apple 3
+    vanilla-icon: GOLDEN_APPLE
+
+  boss_slayer:
+    name: '&4✦ Истребитель боссов'
+    category: events
+    event: VOIDRIFT_BOSS_KILL
+    target: 25
+    requires: first_boss_kill
+    description:
+    - '&7Убей 25 боссов в событиях.'
+    rewards:
+      level_xp: 250
+      commands:
+      - give %player% enchanted_golden_apple 1
+    vanilla-icon: ENCHANTED_GOLDEN_APPLE
+
+  wave_survivor:
+    name: '&e✦ Выживший'
+    category: events
+    event: VOIDRIFT_WAVE_CLEAR
+    target: 5
+    description:
+    - '&7Очисти 5 волн в событии.'
+    rewards:
+      level_xp: 30
+      commands:
+      - give %player% iron_ingot 10
+    vanilla-icon: IRON_INGOT
+
+  wave_champion:
+    name: '&6✦ Чемпион волн'
+    category: events
+    event: VOIDRIFT_WAVE_CLEAR
+    target: 50
+    requires: wave_survivor
+    description:
+    - '&7Очисти 50 волн в событиях.'
+    rewards:
+      level_xp: 200
+      commands:
+      - give %player% gold_ingot 16
+    vanilla-icon: GOLD_INGOT
+
+  rift_assault_complete:
+    name: '&5✦ Штурм Разлома'
+    category: events
+    event: CUSTOM
+    custom_event: rift_assault_complete
+    target: 1
+    description:
+    - '&7Заверши событие Штурм Разлома.'
+    rewards:
+      level_xp: 75
+      commands:
+      - give %player% diamond 3
+    vanilla-icon: END_PORTAL_FRAME

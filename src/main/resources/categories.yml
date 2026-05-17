@@ -1,0 +1,107 @@
+categories:
+  # categories.<id> - отдельная вкладка/категория в GUI.
+  # slot            - слот иконки категории в главном меню
+  # icon            - material иконки категории
+  # name            - отображаемое имя категории
+  # description     - необязательное описание категории
+  #
+  # Блок vanilla влияет на generated vanilla advancements:
+  # background      - фон вкладки
+  # frame           - task / goal / challenge
+  # x, y            - положение root-вкладки
+  # show-toast      - toast Minecraft
+  # announce-chat   - minecraft-сообщение в чат
+  # hidden          - скрыта ли вкладка
+  # Example vanilla root options:
+  # vanilla:
+  #   background: minecraft:block/stone
+  #   frame: task
+  #   x: 0
+  #   y: 0
+  #   show-toast: false
+  #   announce-chat: false
+  #   hidden: false
+  survival:
+    slot: 10
+    icon: GRASS_BLOCK
+    name: '&aВыживание'
+    vanilla:
+      background: minecraft:block/stone
+  mining:
+    slot: 11
+    icon: DIAMOND_PICKAXE
+    name: '&bШахтёр'
+    vanilla:
+      background: minecraft:block/stone
+  combat:
+    slot: 12
+    icon: DIAMOND_SWORD
+    name: '&cБой'
+    vanilla:
+      background: minecraft:block/netherrack
+  farming:
+    slot: 13
+    icon: WHEAT
+    name: '&eФермерство'
+    vanilla:
+      background: minecraft:block/hay_block_side
+  movement:
+    slot: 14
+    icon: FEATHER
+    name: '&fПередвижение'
+    vanilla:
+      background: minecraft:block/stone
+  death:
+    slot: 15
+    icon: SKELETON_SKULL
+    name: '&8Смерти'
+    vanilla:
+      background: minecraft:block/netherrack
+  time:
+    slot: 16
+    icon: CLOCK
+    name: '&6Время'
+    vanilla:
+      background: minecraft:block/stone
+  secret:
+    slot: 22
+    icon: ENDER_EYE
+    name: '&5Секретные'
+    vanilla:
+      background: minecraft:block/end_stone
+  social:
+    slot: 23
+    icon: NAME_TAG
+    name: '&bОбщение'
+    vanilla:
+      background: minecraft:block/stone
+  nether:
+    slot: 24
+    icon: OBSIDIAN
+    name: '&5Незер'
+    vanilla:
+      background: minecraft:block/netherrack
+  potions:
+    slot: 25
+    icon: POTION
+    name: '&dЗелья'
+    vanilla:
+      background: minecraft:block/stone
+  explosions:
+    # description можно указывать списком строк.
+    name: '&6Взрывы'
+    icon: TNT
+    slot: 26
+    description:
+    - '&7TNT, фаерболы, взрывные убийства.'
+    vanilla:
+      background: minecraft:block/netherrack
+
+  events:
+    name: '&d✦ События'
+    icon: ENDER_EYE
+    slot: 27
+    description:
+    - '&7Достижения за участие в событиях VoidRift.'
+    vanilla:
+      background: minecraft:block/obsidian
