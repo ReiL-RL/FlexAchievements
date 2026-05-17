@@ -1,0 +1,17 @@
+name: FlexAchievements
+version: 1.3.8
+main: ru.flexachievements.FlexAchievementsPlugin
+api-version: '1.16'
+author: REiL
+depend: [SopLib]
+softdepend: [SopLocales, PlaceholderAPI]
+commands:
+  ach:
+    description: Open achievements menu
+    aliases: [achievements, dost, dostizheniya]
+  fa:
+    description: FlexAchievements admin/player command
+    aliases: [fach, flexachievements]
+permissions:
+  flexachievements.admin:
+    default: op
