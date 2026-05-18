@@ -105,3 +105,12 @@ categories:
     - '&7Достижения за участие в событиях VoidRift.'
     vanilla:
       background: minecraft:block/obsidian
+
+  skybound:
+    name: '&b✦ SkyBound'
+    icon: GRASS_BLOCK
+    slot: 28
+    description:
+    - '&7Достижения за прогресс на острове.'
+    vanilla:
+      background: minecraft:block/stone

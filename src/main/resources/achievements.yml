@@ -891,3 +891,107 @@ achievements:
       commands:
       - give %player% diamond 3
     vanilla-icon: END_PORTAL_FRAME
+
+  # ============================================================
+  # SkyBound — достижения острова
+  # ============================================================
+  # Используют event types: SKYBOUND_ISLAND_CREATE, SKYBOUND_ISLAND_LEVEL_UP,
+  # SKYBOUND_MISSION_COMPLETE, SKYBOUND_ISLAND_UPGRADE, SKYBOUND_MEMBER_JOIN
+  # Conditions: island.level, mission.id, upgrade.id, upgrade.level
+
+  first_island:
+    name: '&a✦ Первый остров'
+    category: skybound
+    event: SKYBOUND_ISLAND_CREATE
+    target: 1
+    description:
+    - '&7Создай свой первый остров.'
+    rewards:
+      level_xp: 30
+      commands:
+      - give %player% oak_sapling 4
+    vanilla-icon: GRASS_BLOCK
+
+  island_level_5:
+    name: '&e✦ Уровень 5'
+    category: skybound
+    event: SKYBOUND_ISLAND_LEVEL_UP
+    target: 5
+    description:
+    - '&7Достигни 5 уровня острова.'
+    conditions:
+      island.level: ">=5"
+    rewards:
+      level_xp: 50
+      commands:
+      - give %player% diamond 2
+    vanilla-icon: EXPERIENCE_BOTTLE
+
+  island_level_10:
+    name: '&6✦ Уровень 10'
+    category: skybound
+    event: SKYBOUND_ISLAND_LEVEL_UP
+    target: 10
+    requires: island_level_5
+    description:
+    - '&7Достигни 10 уровня острова.'
+    conditions:
+      island.level: ">=10"
+    rewards:
+      level_xp: 100
+      commands:
+      - give %player% diamond 5
+    vanilla-icon: EXPERIENCE_BOTTLE
+
+  first_mission:
+    name: '&b✦ Первая миссия'
+    category: skybound
+    event: SKYBOUND_MISSION_COMPLETE
+    target: 1
+    description:
+    - '&7Выполни первую миссию на острове.'
+    rewards:
+      level_xp: 25
+      commands:
+      - give %player% emerald 3
+    vanilla-icon: WRITABLE_BOOK
+
+  mission_master:
+    name: '&d✦ Мастер миссий'
+    category: skybound
+    event: SKYBOUND_MISSION_COMPLETE
+    target: 10
+    requires: first_mission
+    description:
+    - '&7Выполни 10 миссий на острове.'
+    rewards:
+      level_xp: 150
+      commands:
+      - give %player% emerald 10
+    vanilla-icon: ENCHANTED_BOOK
+
+  first_upgrade:
+    name: '&a✦ Первое улучшение'
+    category: skybound
+    event: SKYBOUND_ISLAND_UPGRADE
+    target: 1
+    description:
+    - '&7Купи первое улучшение для острова.'
+    rewards:
+      level_xp: 20
+      commands:
+      - give %player% iron_ingot 8
+    vanilla-icon: ANVIL
+
+  team_player:
+    name: '&b✦ Командный игрок'
+    category: skybound
+    event: SKYBOUND_MEMBER_JOIN
+    target: 1
+    description:
+    - '&7Вступи в команду острова.'
+    rewards:
+      level_xp: 15
+      commands:
+      - give %player% bread 16
+    vanilla-icon: PLAYER_HEAD

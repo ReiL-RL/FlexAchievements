@@ -64,6 +64,12 @@ public final class FlexAchievementsPlugin extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(gui, this);
         autoReloadWatcher = AutoReloadWatcher.start(this);
 
+        // Register SkyBound bridge if available
+        try {
+            ru.flexachievements.integration.SkyBoundBridge skyBoundBridge = new ru.flexachievements.integration.SkyBoundBridge(this);
+            skyBoundBridge.register();
+        } catch (Throwable ignored) {}
+
         // Register PlaceholderAPI expansion if available
         if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") != null) {
             try {
